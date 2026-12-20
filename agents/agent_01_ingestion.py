@@ -1,6 +1,6 @@
 """
 agents/agent_01_ingestion.py
-Agent #1 — Document Ingestion Agent
+Agent 1: Document Ingestion Agent
 Model: claude-opus-4-6 (via AgentRouter)
 
 Responsibilities:
@@ -50,11 +50,11 @@ def run(state: EstimatorState) -> EstimatorState:
 
     log.info(f"Processing {len(file_paths)} files")
 
-    # ── Step 1: Parse all files ──────────────────────────────────
+    # Step 1: Parse all files
     parsed_docs = dispatch_many(file_paths, job_id=job_id)
     log.info(f"Parsed {len(parsed_docs)} documents")
 
-    # ── Step 2: LLM analysis per document ────────────────────────
+    # Step 2: LLM analysis per document
     analyzed_docs: list[DocumentInfo] = []
 
     for doc in parsed_docs:
@@ -73,7 +73,7 @@ def run(state: EstimatorState) -> EstimatorState:
             log.error(f"LLM analysis failed for {doc['filename']}: {e}")
             analyzed_docs.append(_build_error_doc(doc, str(e)))
 
-    # ── Step 3: Merge all into ExtractedData ─────────────────────
+    # Step 3: Merge all into ExtractedData
     extracted = _merge_documents(analyzed_docs, log)
 
     state["extracted_data"] = extracted
@@ -214,7 +214,7 @@ def _merge_documents(docs: list[DocumentInfo], log) -> ExtractedData:
         "all_material_specs": all_material_specs,
         "all_floor_areas":   all_floor_areas,
         "overall_confidence": round(overall_confidence, 3),
-        "flagged_gaps":      list(set(all_gaps)),  # Deduplicate
+        "flagged_gaps":      list(set(all_gaps)),
     }
 
 

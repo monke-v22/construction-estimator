@@ -36,13 +36,13 @@ def parse_image(file_path: str, job_id: str = "system", use_vision: bool = True)
 
     log_ctx.info(f"Parsing image: {path.name}")
 
-    # ── Layer 1: pytesseract OCR ─────────────────────────────────
+    # Layer 1: pytesseract OCR
     ocr_text, ocr_confidence = _run_ocr(path, log_ctx)
 
     flagged_gaps = []
     text = ocr_text
 
-    # ── Layer 2: Claude Vision (if OCR was poor) ─────────────────
+    # Layer 2: Claude Vision (if OCR was poor)
     if ocr_confidence < 0.4 and use_vision:
         log_ctx.info(f"OCR confidence low ({ocr_confidence:.2f}) — trying Claude Vision")
         vision_text = _run_claude_vision(path, log_ctx, job_id)

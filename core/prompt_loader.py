@@ -1,7 +1,7 @@
 """
 core/prompt_loader.py
 Loads agent prompts from /prompts/*.yaml files.
-Prompts are NEVER hardcoded in agent files — always loaded here.
+Prompts are NEVER hardcoded in agent files - always loaded here.
 Supports Jinja2-style variable substitution in prompt templates.
 """
 
@@ -135,10 +135,10 @@ class PromptLoader:
         return [f.name for f in _PROMPTS_DIR.glob("*.yaml")]
 
     def reload(self):
-        """Clear cache — forces reload from disk on next access."""
+        """Clear cache - forces reload from disk on next access."""
         self._cache.clear()
         log.info("Prompt cache cleared")
 
 
-# Singleton — import this in all agents
+# Singleton - import this in all agents
 prompt_loader = PromptLoader()

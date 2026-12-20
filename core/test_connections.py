@@ -17,7 +17,6 @@ import sys
 import os
 from pathlib import Path
 
-# Add project root to path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 def check(label: str, fn):
@@ -87,7 +86,6 @@ def test_chromadb():
     )
     result = collection.get(ids=["test_1"])
     assert len(result["ids"]) == 1
-    # Cleanup
     client.delete_collection("connection_test")
     return "Local ChromaDB read/write OK"
 

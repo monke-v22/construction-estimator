@@ -59,7 +59,6 @@ def retrieve_rates(
         f"unit:{unit} grade:{grade} region:{region}"
     )
 
-    # Embed the query
     response = openai.embeddings.create(
         model=settings.embedding_model,
         input=[query],

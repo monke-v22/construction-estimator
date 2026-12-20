@@ -1,7 +1,7 @@
 """
 tests/test_phase1_parsers.py
-Phase 1 tests for all document parsers and Agent #1 dispatcher.
-Uses synthetically generated test files — no real API calls needed.
+Tests for all document parsers and Agent #1 dispatcher.
+Uses synthetically generated test files - no real API calls needed.
 """
 
 import sys
@@ -14,9 +14,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 import pytest
 
 
-# ─────────────────────────────────────────────
-# Helpers — create synthetic test files
-# ─────────────────────────────────────────────
+# Helpers - create synthetic test files
 
 def make_test_pdf(tmp_path: Path, text: str = None) -> Path:
     """Create a minimal text-based PDF using reportlab or fpdf2."""
@@ -144,9 +142,7 @@ Item    Description                     Unit    Qty     Rate    Amount
 """
 
 
-# ─────────────────────────────────────────────
 # PDF Parser Tests
-# ─────────────────────────────────────────────
 
 def test_pdf_parser_text_extraction(tmp_path):
     """PDF parser extracts text from a text-based PDF."""
@@ -171,9 +167,7 @@ def test_pdf_parser_missing_file():
         parse_pdf("/nonexistent/path/file.pdf")
 
 
-# ─────────────────────────────────────────────
 # DOCX Parser Tests
-# ─────────────────────────────────────────────
 
 def test_docx_parser_extracts_text_and_tables(tmp_path):
     """DOCX parser extracts paragraphs and tables."""
@@ -198,9 +192,7 @@ def test_docx_parser_missing_file():
         parse_docx("/nonexistent/file.docx")
 
 
-# ─────────────────────────────────────────────
 # Excel Parser Tests
-# ─────────────────────────────────────────────
 
 def test_excel_parser_reads_boq(tmp_path):
     """Excel parser reads BOQ data from .xlsx."""
@@ -236,9 +228,7 @@ def test_excel_parser_missing_file():
         parse_excel("/nonexistent/file.xlsx")
 
 
-# ─────────────────────────────────────────────
 # Dispatcher Tests
-# ─────────────────────────────────────────────
 
 def test_dispatcher_routes_pdf(tmp_path):
     """Dispatcher correctly routes .pdf to pdf parser."""
@@ -300,9 +290,7 @@ def test_dispatch_many_continues_on_error(tmp_path):
     print("  dispatch_many: continues on error ✓")
 
 
-# ─────────────────────────────────────────────
 # Agent #1 Unit Tests (no LLM)
-# ─────────────────────────────────────────────
 
 def test_agent01_merge_documents():
     """Agent #1 _merge_documents correctly combines multiple docs."""

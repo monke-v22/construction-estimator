@@ -1,6 +1,6 @@
 """
 tests/test_phase0_structure.py
-Phase 0 structural tests — no API keys needed.
+Structural tests - no API keys needed.
 Verifies all core modules import, config loads, state is valid,
 prompt loader works, and job manager CRUD functions correctly.
 """
@@ -11,15 +11,12 @@ import json
 import tempfile
 from pathlib import Path
 
-# Add project root to path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 import pytest
 
 
-# ─────────────────────────────────────────────
 # 1. Config
-# ─────────────────────────────────────────────
 
 def test_config_loads():
     """Config loads from .env without crashing."""
@@ -47,9 +44,7 @@ def test_model_assignments():
     print("  Model assignments match blueprint ✓")
 
 
-# ─────────────────────────────────────────────
 # 2. Logger
-# ─────────────────────────────────────────────
 
 def test_logger_creates_bound_instance():
     """Logger binds agent name and job_id without errors."""
@@ -60,9 +55,7 @@ def test_logger_creates_bound_instance():
     print("  Logger OK")
 
 
-# ─────────────────────────────────────────────
 # 3. State Schema
-# ─────────────────────────────────────────────
 
 def test_state_schema_instantiation():
     """EstimatorState TypedDict can be created and accessed correctly."""
@@ -106,15 +99,13 @@ def test_project_context_schema():
     print("  ProjectContext schema OK")
 
 
-# ─────────────────────────────────────────────
 # 4. Prompt Loader
-# ─────────────────────────────────────────────
 
 def test_prompt_loader_lists_files(tmp_path):
     """Prompt loader lists available .yaml files."""
     from core.prompt_loader import PromptLoader
     loader = PromptLoader()
-    # May be empty before Phase 1 prompts are added — just ensure no crash
+    # May be empty if no prompts exist yet - just ensure no crash
     files = loader.list_prompts()
     assert isinstance(files, list)
     print(f"  Prompt files found: {len(files)}")
@@ -186,9 +177,7 @@ def test_prompt_loader_raises_on_missing_variable(tmp_path):
         pl_module._PROMPTS_DIR = original_dir
 
 
-# ─────────────────────────────────────────────
 # 5. Job Manager
-# ─────────────────────────────────────────────
 
 def test_job_manager_create_and_retrieve(tmp_path):
     """Job manager creates a job and retrieves it correctly."""
@@ -276,9 +265,7 @@ def test_job_manager_list_jobs(tmp_path):
     print(f"  Listed {len(jobs)} jobs ✓")
 
 
-# ─────────────────────────────────────────────
 # 6. Folder Structure
-# ─────────────────────────────────────────────
 
 def test_required_folders_exist():
     """All required project folders exist."""

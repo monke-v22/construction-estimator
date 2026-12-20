@@ -1,8 +1,6 @@
 version: "3.9"
 
-# ============================================================
-# Construction Estimator — Local Development Stack
-# ============================================================
+# Construction Estimator - Local Development Stack
 # Services:
 #   - app       : FastAPI backend (job manager + agent orchestrator)
 #   - ui        : Streamlit frontend (HITL review screens)
@@ -10,11 +8,10 @@ version: "3.9"
 #
 # ChromaDB runs as a local file store (no container needed).
 # All LLM calls go to AgentRouter (external).
-# ============================================================
 
 services:
 
-  # ── FastAPI Backend ───────────────────────────────────────
+  # FastAPI Backend
   app:
     build:
       context: .
@@ -42,7 +39,7 @@ services:
       --reload
       --log-level info
 
-  # ── Streamlit UI (HITL Review Screens) ───────────────────
+  # Streamlit UI (HITL Review Screens)
   ui:
     build:
       context: .
@@ -67,7 +64,7 @@ services:
       --server.address 0.0.0.0
       --server.headless true
 
-  # ── Redis (job queue + caching) ──────────────────────────
+  # Redis (job queue + caching)
   redis:
     image: redis:7-alpine
     container_name: estimator_redis

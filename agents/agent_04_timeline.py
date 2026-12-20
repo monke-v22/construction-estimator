@@ -1,6 +1,6 @@
 """
 agents/agent_04_timeline.py
-Agent #4 — Timeline & Schedule Agent
+Agent 4: Timeline & Schedule Agent
 Model: deepseek-v4-pro (via AgentRouter)
 """
 
@@ -30,7 +30,6 @@ def run(state: EstimatorState) -> EstimatorState:
     cost_summary = state.get("cost_summary", {})
     project_context = state.get("project_context", {})
 
-    # Load productivity rates
     productivity_rates = {}
     if _PRODUCTIVITY_PATH.exists():
         with open(_PRODUCTIVITY_PATH) as f:

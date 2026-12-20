@@ -40,7 +40,7 @@ def parse_excel(file_path: str, job_id: str = "system") -> dict:
     if suffix == ".csv":
         return _parse_csv(path, log_ctx)
 
-    # ── Read all sheets ──────────────────────────────────────────
+    # Read all sheets
     try:
         all_sheets = pd.read_excel(str(path), sheet_name=None, header=None, dtype=str)
     except Exception as e:
@@ -62,7 +62,7 @@ def parse_excel(file_path: str, job_id: str = "system") -> dict:
         if df.empty:
             continue
 
-        # Find the header row — first row with >50% non-empty cells
+        # Find the header row - first row with >50% non-empty cells
         header_row_idx = _find_header_row(df)
         headers = [str(c).strip() or f"col_{i}" for i, c in enumerate(df.iloc[header_row_idx])]
         data_df = df.iloc[header_row_idx + 1:].reset_index(drop=True)

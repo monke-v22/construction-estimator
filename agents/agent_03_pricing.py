@@ -1,6 +1,6 @@
 """
 agents/agent_03_pricing.py
-Agent #3 — Pricing Research Agent
+Agent 3: Pricing Research Agent
 Model: deepseek-v4-pro (via AgentRouter)
 
 Responsibilities:
@@ -43,13 +43,13 @@ def run(state: EstimatorState) -> EstimatorState:
 
     log.info(f"Pricing {len(qto_table)} QTO items")
 
-    # ── Step 1: RAG retrieval ────────────────────────────────
+    # Step 1: RAG retrieval
     rag_results = _run_rag(qto_table, project_context, log)
 
-    # ── Step 2: Web search for market prices ─────────────────
+    # Step 2: Web search for market prices
     web_results = _run_web_search(qto_table, project_context, log)
 
-    # ── Step 3: DeepSeek pricing synthesis ───────────────────
+    # Step 3: DeepSeek pricing synthesis
     messages = prompt_loader.get_messages(
         "agent_03_pricing.yaml",
         context={
@@ -71,7 +71,7 @@ def run(state: EstimatorState) -> EstimatorState:
         max_tokens=8192,
     )
 
-    # ── Step 4: Parse and validate output ────────────────────
+    # Step 4: Parse and validate output
     priced_items = _parse_priced_items(raw.get("priced_items", []), log)
     cost_summary = _build_cost_summary(priced_items, raw.get("cost_summary", {}), project_context)
 
@@ -91,7 +91,7 @@ def run(state: EstimatorState) -> EstimatorState:
 
 
 def _run_rag(qto_table: list, project_context: dict, log) -> dict:
-    """Attempt RAG retrieval — gracefully skip if ChromaDB not ready."""
+    """Attempt RAG retrieval - gracefully skip if ChromaDB not ready."""
     try:
         from core.rag_retriever import retrieve_batch
         results = retrieve_batch(qto_table, project_context)

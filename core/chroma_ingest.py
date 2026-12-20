@@ -28,7 +28,6 @@ _CSV_PATH = _ROOT / "knowledge_base" / "pricing_data.csv"
 def ingest():
     log.info("Starting ChromaDB ingestion")
 
-    # Connect to ChromaDB
     client = chromadb.PersistentClient(path=settings.chroma_db_path)
     collection = client.get_or_create_collection(
         name=settings.chroma_collection_name,
@@ -38,7 +37,6 @@ def ingest():
     # Connect to OpenAI for embeddings
     openai_client = OpenAI(api_key=settings.openai_api_key)
 
-    # Load CSV
     if not _CSV_PATH.exists():
         log.error(f"pricing_data.csv not found at {_CSV_PATH}")
         sys.exit(1)

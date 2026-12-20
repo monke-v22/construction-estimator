@@ -19,7 +19,7 @@ log = get_logger("llm_client")
 class LLMClient:
     """
     Thin wrapper around AgentRouter's OpenAI-compatible endpoint.
-    All agents use this client — never import openai directly in agent files.
+    All agents use this client - never import openai directly in agent files.
     """
 
     def __init__(self):
@@ -44,7 +44,7 @@ class LLMClient:
         Model is automatically selected based on agent_name via AGENT_MODELS.
 
         Args:
-            agent_name: e.g. "agent_00_intake" — used to pick the correct model
+            agent_name: e.g. "agent_00_intake" - used to pick the correct model
             messages: OpenAI-format list of {role, content} dicts
             job_id: for logging traceability
             temperature: 0.1 default (deterministic for estimation tasks)
@@ -137,5 +137,5 @@ class LLMClient:
             ) from e
 
 
-# Singleton client — import this in all agents
+# Singleton client - import this in all agents
 llm = LLMClient()

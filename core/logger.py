@@ -17,7 +17,7 @@ _LOGS_DIR.mkdir(exist_ok=True)
 # Remove default loguru handler
 logger.remove()
 
-# Console handler — colored, human-readable
+# Console handler - colored, human-readable
 logger.add(
     sys.stdout,
     format=(
@@ -31,7 +31,7 @@ logger.add(
     colorize=True,
 )
 
-# File handler — full structured logs, rotated daily
+# File handler - full structured logs, rotated daily
 logger.add(
     _LOGS_DIR / "estimator_{time:YYYY-MM-DD}.log",
     format=(
@@ -45,7 +45,7 @@ logger.add(
     enqueue=True,
 )
 
-# Error-only file — for quick error scanning
+# Error-only file - for quick error scanning
 logger.add(
     _LOGS_DIR / "errors.log",
     format=(

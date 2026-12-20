@@ -1,6 +1,6 @@
 """
 agents/agent_02_qto.py
-Agent #2 — Quantity Takeoff (QTO) Agent
+Agent 2: Quantity Takeoff (QTO) Agent
 Model: claude-opus-4-6 (via AgentRouter)
 
 Responsibilities:
@@ -52,7 +52,7 @@ def run(state: EstimatorState) -> EstimatorState:
         state["status"] = "error"
         return state
 
-    # ── Prepare context variables for prompt ─────────────────
+    # Prepare context variables for prompt
     area = project_context.get("total_area_m2")
     area_note = f"{area} m² (from documents)" if area else "Not specified — use document data"
 
@@ -74,7 +74,7 @@ def run(state: EstimatorState) -> EstimatorState:
         f"dims={len(all_dimensions)} boq_items={len(all_boq_items)}"
     )
 
-    # ── Call Claude Opus ─────────────────────────────────────
+    # Call Claude Opus
     messages = prompt_loader.get_messages(
         "agent_02_qto.yaml",
         context={
@@ -106,7 +106,7 @@ def run(state: EstimatorState) -> EstimatorState:
         max_tokens=6000,
     )
 
-    # ── Parse and validate QTO output ────────────────────────
+    # Parse and validate QTO output
     qto_items = _parse_qto_items(raw.get("qto_items", []), log)
     assumptions = raw.get("assumptions", [])
     gaps = raw.get("flagged_gaps", [])

@@ -36,7 +36,7 @@ def parse_docx(file_path: str, job_id: str = "system") -> dict:
     log_ctx.info(f"Parsing DOCX: {path.name}")
     doc = Document(str(path))
 
-    # ── Extract paragraphs ───────────────────────────────────────
+    # Extract paragraphs
     paragraphs = []
     for para in doc.paragraphs:
         text = para.text.strip()
@@ -45,7 +45,7 @@ def parse_docx(file_path: str, job_id: str = "system") -> dict:
 
     full_text = "\n".join(paragraphs)
 
-    # ── Extract tables ───────────────────────────────────────────
+    # Extract tables
     tables = []
     for t_idx, table in enumerate(doc.tables):
         if not table.rows:

@@ -58,7 +58,7 @@ class Settings(BaseSettings):
     job_timeout_seconds: int = Field(default=10800, alias="JOB_TIMEOUT_SECONDS")
 
 
-# Model assignment — matches blueprint exactly
+# Model assignment
 MODELS = {
     "opus":  "claude-opus-4-6",
     "deep":  "deepseek-v4-pro",

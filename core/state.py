@@ -10,12 +10,10 @@ from typing import Any, Optional
 from typing_extensions import TypedDict
 
 
-# ------------------------------------------------------------------
 # Sub-schemas (nested data structures per agent output)
-# ------------------------------------------------------------------
 
 class ProjectContext(TypedDict, total=False):
-    """Output of Agent #0 — Project Intake Agent."""
+    """Output of Agent 0: Project Intake Agent."""
     project_type: str           # office_fitout | retail | hospitality | etc.
     grade: str                  # standard | premium | luxury
     total_area_m2: Optional[float]
@@ -42,7 +40,7 @@ class DocumentInfo(TypedDict, total=False):
 
 
 class ExtractedData(TypedDict, total=False):
-    """Output of Agent #1 — Document Ingestion Agent."""
+    """Output of Agent 1: Document Ingestion Agent."""
     documents: list[DocumentInfo]
     combined_text: str
     all_tables: list[dict]
@@ -66,7 +64,7 @@ class QTOItem(TypedDict, total=False):
 
 
 class PricedBOQItem(TypedDict, total=False):
-    """A single priced line item — output of Agent #3."""
+    """A single priced line item - output of Agent #3."""
     item_id: str
     description: str
     trade: str
@@ -82,7 +80,7 @@ class PricedBOQItem(TypedDict, total=False):
 
 
 class CostSummary(TypedDict, total=False):
-    """Rolled-up cost summary — output of Agent #3."""
+    """Rolled-up cost summary - output of Agent #3."""
     by_trade: dict[str, float]
     subtotal: float
     contingency_pct: float
@@ -107,7 +105,7 @@ class TimelinePhase(TypedDict, total=False):
 
 
 class Timeline(TypedDict, total=False):
-    """Output of Agent #4 — Timeline & Schedule Agent."""
+    """Output of Agent 4: Timeline & Schedule Agent."""
     phases: list[TimelinePhase]
     milestones: list[dict]
     total_weeks: int
@@ -126,7 +124,7 @@ class AuditFlag(TypedDict, total=False):
 
 
 class AuditReport(TypedDict, total=False):
-    """Output of Agent #5 — QA / Auditor Agent."""
+    """Output of Agent 5: QA / Auditor Agent."""
     flagged_items: list[AuditFlag]
     anomalies: list[str]
     missing_items: list[str]
@@ -145,9 +143,7 @@ class HITLEdit(TypedDict, total=False):
     notes: str
 
 
-# ------------------------------------------------------------------
-# Master workflow state — passed to every LangGraph node
-# ------------------------------------------------------------------
+# Master workflow state - passed to every LangGraph node
 
 class EstimatorState(TypedDict, total=False):
     """
@@ -156,48 +152,48 @@ class EstimatorState(TypedDict, total=False):
     Fields marked Optional may not exist early in the pipeline.
     """
 
-    # ---- Job metadata ----
+    # Job metadata
     job_id: str
     created_at: str
     status: str                 # intake | ingestion | qto | pricing | timeline | audit | proposal | complete | error
 
-    # ---- User inputs ----
+    # User inputs
     user_description: str       # Free text from user (input to Agent #0)
     uploaded_file_paths: list[str]  # Paths to uploaded documents
 
-    # ---- Agent #0 output ----
+    # Agent #0 output
     project_context: Optional[ProjectContext]
     intake_confirmed: bool      # True after user confirms classification
 
-    # ---- Agent #1 output ----
+    # Agent #1 output
     extracted_data: Optional[ExtractedData]
     checkpoint_1_approved: bool
     checkpoint_1_edits: Optional[HITLEdit]
 
-    # ---- Agent #2 output ----
+    # Agent #2 output
     qto_table: Optional[list[QTOItem]]
     checkpoint_2_approved: bool
     checkpoint_2_edits: Optional[HITLEdit]
 
-    # ---- Agent #3 output ----
+    # Agent #3 output
     priced_boq: Optional[list[PricedBOQItem]]
     cost_summary: Optional[CostSummary]
 
-    # ---- Agent #4 output ----
+    # Agent #4 output
     timeline: Optional[Timeline]
 
-    # ---- Agent #5 output ----
+    # Agent #5 output
     audit_report: Optional[AuditReport]
     checkpoint_3_approved: bool
     checkpoint_3_edits: Optional[HITLEdit]
 
-    # ---- Agent #6 output ----
+    # Agent #6 output
     proposal_html_path: Optional[str]
     proposal_pdf_path: Optional[str]
 
-    # ---- Error tracking ----
+    # Error tracking
     errors: list[dict]          # list of {agent, error_type, message, timestamp}
     warnings: list[str]
 
-    # ---- Audit trail ----
+    # Audit trail
     agent_timings: dict[str, float]  # {agent_name: elapsed_seconds}

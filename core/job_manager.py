@@ -53,9 +53,7 @@ class JobManager:
             conn.commit()
         log.debug(f"Job DB initialized at {self.db_path}")
 
-    # ------------------------------------------------------------------
     # CRUD
-    # ------------------------------------------------------------------
 
     def create_job(
         self,
@@ -184,5 +182,4 @@ class JobManager:
         self.save_state(job_id, state)
 
 
-# Singleton
 job_manager = JobManager()

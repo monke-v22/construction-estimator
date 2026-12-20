@@ -37,13 +37,13 @@ def parse_pdf(file_path: str, job_id: str = "system") -> dict:
 
     log_ctx.info(f"Parsing PDF: {path.name}")
 
-    # ── Layer 1: PyMuPDF — fast text extraction ──────────────────
+    # Layer 1: PyMuPDF - fast text extraction
     text, page_count, is_scanned = _extract_with_pymupdf(path, log_ctx)
 
-    # ── Layer 2: pdfplumber — table extraction ───────────────────
+    # Layer 2: pdfplumber - table extraction
     tables = _extract_tables_pdfplumber(path, log_ctx)
 
-    # ── Layer 3: pytesseract OCR if scanned ─────────────────────
+    # Layer 3: pytesseract OCR if scanned
     if is_scanned and len(text.strip()) < 100:
         log_ctx.info("Scanned PDF detected — running OCR")
         text = _ocr_pdf(path, log_ctx)

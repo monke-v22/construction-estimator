@@ -62,7 +62,7 @@ def parse_dxf(file_path: str, job_id: str = "system") -> dict:
         layer = entity.dxf.layer if hasattr(entity.dxf, "layer") else "0"
         layers.add(layer)
 
-        # ── DIMENSION entities ───────────────────────────────────
+        # DIMENSION entities
         if entity.dxftype() == "DIMENSION":
             try:
                 measurement = entity.dxf.get("actual_measurement", None)
@@ -77,7 +77,7 @@ def parse_dxf(file_path: str, job_id: str = "system") -> dict:
             except Exception:
                 pass
 
-        # ── TEXT and MTEXT entities ──────────────────────────────
+        # TEXT and MTEXT entities
         elif entity.dxftype() in ("TEXT", "MTEXT"):
             try:
                 if entity.dxftype() == "TEXT":
@@ -111,7 +111,7 @@ def parse_dxf(file_path: str, job_id: str = "system") -> dict:
             except Exception:
                 pass
 
-        # ── HATCH entities (floor areas from closed polylines) ───
+        # HATCH entities (floor areas from closed polylines)
         elif entity.dxftype() == "HATCH":
             try:
                 for path_obj in entity.paths:

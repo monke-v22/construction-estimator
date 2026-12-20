@@ -1,6 +1,6 @@
 """
 agents/agent_00_intake.py
-Agent #0 — Project Intake Agent
+Agent 0: Project Intake Agent
 Model: claude-opus-4-6 (via AgentRouter)
 
 Responsibilities:
@@ -48,7 +48,7 @@ def run(state: EstimatorState) -> EstimatorState:
 
     log.info(f"Classifying: '{description[:80]}...'")
 
-    # ── Call Claude Opus ─────────────────────────────────────
+    # Call Claude Opus
     messages = prompt_loader.get_messages(
         "agent_00_intake.yaml",
         context={
@@ -83,19 +83,16 @@ def run(state: EstimatorState) -> EstimatorState:
 def _validate_and_normalise(raw: dict, log) -> ProjectContext:
     """Validate LLM output and apply safe defaults for any missing fields."""
 
-    # Project type
     project_type = raw.get("project_type", "other")
     if project_type not in PROJECT_TYPES:
         log.warning(f"Unknown project_type '{project_type}' — defaulting to 'other'")
         project_type = "other"
 
-    # Grade
     grade = raw.get("grade", "standard")
     if grade not in GRADES:
         log.warning(f"Unknown grade '{grade}' — defaulting to 'standard'")
         grade = "standard"
 
-    # Area
     area = raw.get("total_area_m2")
     if area is not None:
         try:
@@ -105,7 +102,6 @@ def _validate_and_normalise(raw: dict, log) -> ProjectContext:
         except (TypeError, ValueError):
             area = None
 
-    # Trades
     included = [t for t in raw.get("included_trades", []) if t in TRADES]
     excluded = [t for t in raw.get("excluded_trades", []) if t in TRADES]
 

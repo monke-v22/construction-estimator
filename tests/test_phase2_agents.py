@@ -1,7 +1,7 @@
 """
 tests/test_phase2_agents.py
 Tests for Agent #0 (Intake) and Agent #2 (QTO).
-All tests run WITHOUT API calls — tests logic, validation, and state flow.
+All tests run WITHOUT API calls - tests logic, validation, and state flow.
 """
 
 import sys
@@ -13,9 +13,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 import pytest
 
 
-# ─────────────────────────────────────────────
-# Agent #0 — Intake — Unit Tests
-# ─────────────────────────────────────────────
+# Agent 0: Intake - Unit Tests
 
 def test_agent00_validate_known_project_type():
     """_validate_and_normalise accepts valid project types."""
@@ -217,9 +215,7 @@ def test_agent00_empty_description_sets_error():
     print(f"  Empty description error: {result['errors'][0]['message']}")
 
 
-# ─────────────────────────────────────────────
-# Agent #2 — QTO — Unit Tests
-# ─────────────────────────────────────────────
+# Agent 2: QTO - Unit Tests
 
 def test_agent02_parse_valid_qto_items():
     """_parse_qto_items correctly parses valid items."""
@@ -365,9 +361,7 @@ def test_agent02_handles_no_project_context():
     print("  Missing project_context correctly sets error state ✓")
 
 
-# ─────────────────────────────────────────────
 # Knowledge Base Tests
-# ─────────────────────────────────────────────
 
 def test_pricing_data_csv_exists_and_valid():
     """pricing_data.csv exists and has required columns."""
